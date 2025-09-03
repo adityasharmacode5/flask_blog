@@ -1,0 +1,54 @@
+{% extends 'base.html'%}
+{% block body%}
+<a class="btn btn-outline-dark" data-bs-toggle="offcanvas" href="#offcanvasExample" role="button" aria-controls="offcanvasExample">
+  <h2>☰</h2>
+</a>
+
+
+<div class="offcanvas offcanvas-start" tabindex="-1" id="offcanvasExample" aria-labelledby="offcanvasExampleLabel">
+  <div class="offcanvas-header">
+    <h5 class="offcanvas-title" id="offcanvasExampleLabel">☰</h5>
+    <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+  </div>
+  <div class="offcanvas-body">
+    <div>
+      Some text as placeholder. In real life you can have the elements you have chosen. Like, text, images, lists, etc.
+    </div>
+    <div class="dropdown mt-3">
+      <button class="btn btn-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown">
+        Dropdown button
+      </button>
+      <ul class="dropdown-menu">
+        <li><a class="dropdown-item" href="#">Action</a></li>
+        <li><a class="dropdown-item" href="#">Another action</a></li>
+        <li><a class="dropdown-item" href="#">Something else here</a></li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="btn-group" role="group" aria-label="Basic outlined example" style="margin-top: 10px; display: flex;justify-content: space-between; background-color: lightgray;">
+  <a type="button" href="/sign_in" class="btn btn-outline-dark" style="font-weight: 700;border: none;">Sign up</a>
+  <a type="button" href="/login" class="btn btn-outline-dark" style="font-weight: 700;border: none;">login</a>
+  <a type="button" href="/logout" class="btn btn-outline-dark" style="font-weight: 700;border: none;">logut</a>
+  <a type="button" href="/write_blog" class="btn btn-outline-dark" style="font-weight: 700; border: none;">Write Blogs</a>
+</div>
+
+
+
+<div class="container mt-4">
+    {% for blog in bblog %}
+        <div class="card mb-3">
+            <div class="card-body">
+                <h3>{{ blog.titel }}</h3>
+                <p>{{ blog.desc }}</p>
+                <p><b>Written by:</b> {{ blog.written_by }}</p>
+                <small><i>{{ blog.highlight }}</i></small>
+                <a class="btn btn-outline-dark" style="border: none;" href="{{url_for('blog_delete',id=blog.id)}}"role="button">Delete</a>
+            </div>
+        </div>
+    {% endfor %}
+</div>
+
+
+{% endblock body%}

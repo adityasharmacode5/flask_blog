@@ -1,0 +1,22 @@
+{%extends 'base.html'%}
+{% block body %}
+<form action="/write_blog" method="POST">
+    <div class="mb-3">
+  <label for="exampleFormControlInput1" class="form-label">TITEL</label>
+  <input type="text" class="form-control" name="titel" id="exampleFormControlInput1" placeholder="Titel">
+</div>
+<div class="mb-3">
+  <label for="exampleFormControlTextarea1" class="form-label">DESCRIPTION</label>
+  <textarea class="form-control" name="desc" id="exampleFormControlTextarea1" rows="3"></textarea>
+</div>
+<div class="mb-3">
+  <label for="exampleFormControlInput1" class="form-label">WRITEN BY</label>
+  <input type="text" class="form-control" name="written_by" id="exampleFormControlInput1" placeholder="Write by">
+</div>
+<div class="mb-3">
+  <label for="exampleFormControlInput1" class="form-label">HIGHLIGHT</label>
+  <input type="text" class="form-control" name="highlight" id="exampleFormControlInput1" placeholder="Highlights">
+</div>
+ <button type="submit" class="btn btn-primary">Submit</button>
+</form>
+{% endblock body %}
